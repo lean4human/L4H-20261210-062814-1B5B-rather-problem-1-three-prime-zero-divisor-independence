@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-062814-1B5B-rather-problem-1-three-prime-zero-divisor-independence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that $I(G,x)$ is unimodal and log-concave. Show that there is an integer $m$ with $0\\le m\\le d$ such that \n\n$$a_0\\le\\cdots\\le a_m\\ge\\cdots\\ge a_d,$$\n\nand that $a_k^2\\ge a_{k-1}a_{k+1}$ for every $1\\le k<d$.",
+          "title": "Rather's Problem 1 on independence polynomials of three-prime zero-divisor graphs",
+          "value": "A proof establishes both coefficient properties for residue rings with modulus the product of three distinct primes. The unimodality assertion is a case of Rather's conjecture for general moduli."
+        },
+        "zh": {
+          "statement": "证明 $I(G,x)$ 单峰且对数凹。即证明存在整数 $m$ 满足 $0\\le m\\le d$，使得\n\n$$a_0\\le\\cdots\\le a_m\\ge\\cdots\\ge a_d,$$\n\n并且对每个 $1\\le k<d$，都有 $a_k^2\\ge a_{k-1}a_{k+1}$。",
+          "title": "Rather 问题 1（模三个不同素数之积的零因子图独立多项式）",
+          "value": "解决本题可确立模数为三个不同素数之积时的两项系数性质。其中单峰性是 Rather 任意模数单峰性猜想的一个情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Bilal Ahmad Rather"
+        ],
+        "locator": "§4, p. 24 (printed and PDF), Problem 1, the last paragraph on the page.",
+        "path": "README.md",
+        "prior_credit": "Bilal Ahmad Rather posed Problem 1 and gave the independence polynomial in Theorem 4.1. The cited TrureTuring theorem proves unimodality and log-concavity for every prime triple in Problem 1.",
+        "revision": "7c3874e17151f909900138cdec92868d7d126158",
+        "sha256": "6ed299b7e3c2628e5a8d04b869af60d15cefbfd869367dabb19f5cf9ac2bf9bf"
+      },
+      "state": "preparing",
+      "target_digest": "6e6c47853c7237343af942dab551701fd02873c93af468d2d297a7e2aafc4d30"
+    }
+  }
 }
