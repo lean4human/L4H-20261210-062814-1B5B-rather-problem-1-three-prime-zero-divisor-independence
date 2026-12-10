@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The domain includes p equal to 2 and arbitrarily large primes. Equal or out-of-order primes fail the stated strict inequalities.",
+      "clause": "prime-triple",
+      "conclusion": "Each admissible triple is sent to the graph over its own product modulus, with both coefficient assertions still under the universal binders.",
+      "definitions": "ZMod (p * q * r) is the integer residue ring modulo the product pqr used in Problem 1.",
+      "dependencies": "Mathlib provides Nat.Prime and ZMod. The local NeZero instance follows from the three nonzero factors and gives the finite residue-ring structure.",
+      "hypotheses": "The three Nat.Prime hypotheses give positive nonzero primes and the inequalities make them distinct. NeZero for the modulus is derived from primality.",
+      "nonvacuity": "The tuple (2, 3, 5) satisfies all five premises and gives modulus 30, so the domain is inhabited.",
+      "quantifiers": "Problem 1 and the opening of Section 4 range over every strictly increasing triple of primes, as do the three natural binders and the two order implications.",
+      "scope_and_credit": "Rather states the triple in Section 4 and Problem 1. The full modulus range in Conjecture 1 on page 18 has a separate scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero residue is excluded. The witness may equal the vertex when a nonzero element has square zero, as the definition permits.",
+      "clause": "vertices",
+      "conclusion": "Each nonzero zero divisor appears as one vertex. Witnesses are proofs inside the subtype and create no extra vertices.",
+      "definitions": "The predicate is the Anderson–Livingston vertex convention from page 2, with x nonzero and a nonzero annihilator y.",
+      "dependencies": "The construction uses the ambient ring multiplication and equality. Finiteness comes from ZMod at a nonzero modulus.",
+      "hypotheses": "Both x and the existential witness y must be nonzero, and their product must vanish in the fixed residue ring.",
+      "nonvacuity": "Modulo 30 the two nonzero residues 2 and 15 multiply to zero, so there are actual vertices under the target assumptions.",
+      "quantifiers": "The subtype ranges over all residues x and requires one witness y in the same ring for each vertex.",
+      "scope_and_credit": "Section 1 on page 2 describes the Anderson–Livingston convention. Section 4 on pages 18–19 works with these same nonzero residues.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The u ≠ v conjunct excludes loops even when a vertex has square zero. Distinct vertices with nonzero product have no edge.",
+      "clause": "adjacency",
+      "conclusion": "The two conjuncts make adjacency equivalent to distinctness together with zero product, as required by the manuscript.",
+      "definitions": "The fields u.1 and v.1 are the underlying ring elements, so the equality is the product-zero test in R.",
+      "dependencies": "The graph is a Mathlib SimpleGraph. Its symmetric field uses mul_comm and its loopless field uses the distinctness conjunct.",
+      "hypotheses": "The operands must be vertices and distinct. Commutativity of the ring makes the product test symmetric.",
+      "nonvacuity": "The residues represented by 2 and 15 modulo 30 give an edge between distinct vertices with zero product.",
+      "quantifiers": "The adjacency relation applies to every pair of vertices of the subtype for the chosen residue ring.",
+      "scope_and_credit": "The edge convention is the one recalled on page 2 and used in the product test on page 19 for the three-prime graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set contributes a_0 = 1. For k above the maximum independent-set size, the same definition gives coefficient zero.",
+      "clause": "coefficients",
+      "conclusion": "The filter cardinality cast to integers equals the coefficient counting all independent subsets of size k from the formula on page 3.",
+      "definitions": "G.IsIndepSet means that vertices in the selected subset are pairwise nonadjacent. S.card = k fixes its size.",
+      "dependencies": "Mathlib powerset, finite-set cardinality and SimpleGraph.IsIndepSet suffice to define the coefficients on the entire vertex set.",
+      "hypotheses": "The graph has a finite vertex type because it is a subtype of the finite residue ring at the nonzero product modulus.",
+      "nonvacuity": "The empty set is independent and any vertex supplies a singleton, so the counting function has a positive constant term and positive first coefficient.",
+      "quantifiers": "For each natural k, the powerset ranges over every subset of the finite graph vertex set exactly once.",
+      "scope_and_credit": "Section 2 on page 3 counts every independent set of each size. Theorem 4.1 gives an enumerative expression for this polynomial in the chosen family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant term comes from k equal to zero. When d is positive, the attained largest independent set contributes the coefficient at exactly d.",
+      "clause": "degree",
+      "conclusion": "A maximizing independent set makes a_d positive and all higher counts are zero, so d is the degree of the series in the manuscript.",
+      "definitions": "G.indepNum is the maximum independent-set cardinality for the finite graph. The polynomial is encoded by its integer coefficient function.",
+      "dependencies": "SimpleGraph.indepNum supplies the finite bound. The target checks properties of the associated sequence directly through that bound.",
+      "hypotheses": "Because the vertex set is finite and the empty subset is independent, a maximum is attained and d has its stated finite-graph meaning.",
+      "nonvacuity": "There is an independent singleton in the sample graph at modulus 30, and the empty set always contributes the nonzero constant term.",
+      "quantifiers": "The degree d is determined by each graph. The summation ranges over every natural index from zero through d, including both endpoints.",
+      "scope_and_credit": "Page 3 defines the sum through the independence number. Problem 1 asks about these coefficients, with the degree fixed by the graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both intervals contain m. The endpoint modes m equal to zero or d are allowed and consecutive equal coefficients satisfy the weak inequalities.",
+      "clause": "unimodality",
+      "conclusion": "Coefficients weakly increase up to m and weakly decrease from m through d. The existence of such an m is the unimodality asserted by Problem 1.",
+      "definitions": "On natural indices Iic m is zero through m and Icc m d is m through d. Weak monotonicity on these intervals is equivalent to the two adjacent chains.",
+      "dependencies": "Mathlib MonotoneOn and AntitoneOn compare all ordered pairs on the specified finite intervals. Transitivity turns the adjacent comparisons into these pairwise forms.",
+      "hypotheses": "The natural type supplies zero as the lower bound for m. The explicit inequality m ≤ d puts the mode in the support of the polynomial.",
+      "nonvacuity": "At an admissible triple there is a degree interval containing at least the constant term, and the witness must satisfy both comparisons on that interval.",
+      "quantifiers": "For each prime triple there is one natural index m at most d. That same index governs both weak monotonicity conditions.",
+      "scope_and_credit": "The weak signs and displayed bounds on page 1 specify the coefficient convention. Page 24 requests this property and log-concavity together.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The interior range excludes k equal to zero and k equal to d. Equality in the coefficient inequality is permitted.",
+      "clause": "log-concavity",
+      "conclusion": "The product of the neighboring coefficients is at most the square of the current coefficient, exactly the order in equation (1.1).",
+      "definitions": "The three terms are the integer counts at the current index and its immediate predecessor and successor.",
+      "dependencies": "The inequality is in the ordered ring of integers after casting the finite counts. The lower bound prevents natural subtraction from truncating the predecessor.",
+      "hypotheses": "The hypotheses 1 ≤ k and k < d ensure the predecessor is ordinary subtraction and the successor is at most the degree.",
+      "nonvacuity": "In ZMod 30 the residue classes of 2 and 4 are vertices with nonzero product 8, so they form an independent pair and the test at k = 1 applies.",
+      "quantifiers": "For each admissible triple the log-concavity condition ranges universally over the natural indices k from 1 through d minus 1.",
+      "scope_and_credit": "Page 1 equation (1.1) sets the finite interior range. Problem 1 on page 24 poses this assertion jointly with weak unimodality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6db2b1b57817ccfa8ae44bef452c0c4f3db7f9127a6f45a493aa7dff47dbf3ce",
+  "repository": "lean4human/L4H-20261210-062814-1B5B-rather-problem-1-three-prime-zero-divisor-independence",
+  "reviewer_operation": "site-review-t31vhbQ0wO_MjdEyN2RcPbEV41SCBKF-9xlYBTZD3ek",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The final paragraph on page 24 poses precisely two coefficient properties for the ordered prime triple. Pages 1–3 and Section 4 supply the weak mode convention, the interior indices, the ring graph, the independent-set counts and their finite degree. The seven anchored clauses account for all these components. Theorem 4.1 supplies the counting formula, while the closing paragraph explicitly leaves the two properties as Problem 1. The separate questions on page 18 have wider domains.",
+  "source_digest": "6ed299b7e3c2628e5a8d04b869af60d15cefbfd869367dabb19f5cf9ac2bf9bf",
+  "target_id": "proposition"
+}
