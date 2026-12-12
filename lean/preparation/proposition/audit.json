@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest prime two is allowed. The primes may be arbitrarily large and must be distinct.",
+      "clause": "prime-triple",
+      "conclusion": "For every permitted triple the resulting graph must satisfy both requested coefficient properties.",
+      "definitions": "The residue ring is ZMod at the product of the three primes, the integer quotient ring used by Rather.",
+      "dependencies": "Primality makes each factor nonzero, so their product is nonzero and the residue ring has a finite carrier.",
+      "hypotheses": "Three primality hypotheses and the two strict inequalities give precisely the ordered distinct-prime premise.",
+      "nonvacuity": "The primes two, three and five exhibit a triple that satisfies all the hypotheses.",
+      "quantifiers": "The Lean proposition is universal over all three natural numbers and the proofs of their primality.",
+      "scope_and_credit": "Rather poses this scope on page twenty-four. The formal theorem takes the same primality and ordering hypotheses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is excluded and units cannot qualify, since a unit annihilates only the zero element.",
+      "clause": "vertices",
+      "conclusion": "The graph uses the qualifying residues as vertices, with the witness serving to establish membership.",
+      "definitions": "The vertex subtype consists precisely of nonzero residues with a nonzero multiplicative annihilator.",
+      "dependencies": "The vertex subtype is finite because the residue ring is finite, and its witness condition uses ring multiplication.",
+      "hypotheses": "The candidate residue and its annihilator are both required to be nonzero in the residue ring.",
+      "nonvacuity": "The smallest prime represents a vertex, annihilated by the product of the two larger primes.",
+      "quantifiers": "Each residue is tested for vertex membership using an existential witness from the same ring.",
+      "scope_and_credit": "Rather describes the Anderson and Livingston convention on page two and applies it in Theorem Four point One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each vertex is nonadjacent to itself, regardless of the value of its square in the ring.",
+      "clause": "adjacency",
+      "conclusion": "Commutativity gives symmetry and distinctness excludes loops, making this a simple graph.",
+      "definitions": "Two vertices are adjacent exactly when they differ and the product of their residues is zero.",
+      "dependencies": "Adjacency uses multiplication in the given residue ring. Commutativity proves symmetry of the rule.",
+      "hypotheses": "Vertex membership comes from the nonzero zero-divisor subtype, and distinctness is explicit.",
+      "nonvacuity": "The smallest prime and the product of the other two primes represent distinct adjacent vertices.",
+      "quantifiers": "The adjacency rule applies to every pair of vertices in the same graph.",
+      "scope_and_credit": "The rule follows Rather’s account of the Anderson and Livingston convention. The fixed formal theorem uses the same predicate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset contributes one at index zero. Above the largest independent set size the count vanishes.",
+      "clause": "coefficients",
+      "conclusion": "The resulting count, cast to an integer, gives the coefficient at the requested degree.",
+      "definitions": "The finite powerset enumerates each subset once, and the filter checks independence and the required cardinality.",
+      "dependencies": "The replacement makes the filter argument a finset explicitly, so the size test uses finite cardinality.",
+      "hypotheses": "The vertex type is finite. Each candidate is a finset, coerced to a set for the independence test.",
+      "nonvacuity": "The graph contains vertices for every admissible triple, so singleton independent sets also contribute.",
+      "quantifiers": "Each natural index selects independent subsets of exactly that size from the whole vertex set.",
+      "scope_and_credit": "Rather gives the coefficient definition on page three. The fixed coefficient identity uses the same counts on the whole vertex set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sequence includes both the constant term at index zero and the coefficient at the attained degree.",
+      "clause": "degree",
+      "conclusion": "A set attaining the largest size contributes a positive leading coefficient. All higher coefficients vanish.",
+      "definitions": "The independence number is the largest independent-set size and thus the degree of the polynomial.",
+      "dependencies": "The frozen target takes the degree from the graph. The fixed formal theorem identifies the same independence number with its explicit bound.",
+      "hypotheses": "The graph is finite and its independent subsets include the empty set, so a largest size is attained.",
+      "nonvacuity": "The classes of the two smaller primes are distinct nonadjacent vertices, so every permitted graph has an independent pair.",
+      "quantifiers": "The graph independence number bounds the cardinalities of all its independent subsets.",
+      "scope_and_credit": "Rather gives the summation through the independence number on page three and a counting formula for this family in Theorem Four point One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The intervals include their endpoints, allow the mode at the degree and permit equal coefficients.",
+      "clause": "unimodality",
+      "conclusion": "Weak increase and weak decrease on these intervals are equivalent by transitivity to the displayed chains.",
+      "definitions": "The first interval runs from index zero to the mode, and the second runs from the mode to the degree.",
+      "dependencies": "The upstream decrease on the full interval from the mode restricts to the interval ending at the graph independence number.",
+      "hypotheses": "The natural type gives the lower bound on the mode and the explicit inequality gives the upper bound.",
+      "nonvacuity": "Each graph has at least two singleton independent sets and one empty set, so its mode cannot be index zero.",
+      "quantifiers": "One natural mode index for each admissible triple witnesses both monotonicity conditions.",
+      "scope_and_credit": "The weak relations are Rather’s page-one definition and answer the unimodality conjunct on page twenty-four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The subtraction by one is exact for every permitted natural index. Neither endpoint is used as a center.",
+      "clause": "log-concavity",
+      "conclusion": "Putting the product on the left of a weak less-than relation gives the paper’s lower bound on the square.",
+      "definitions": "The square of the center coefficient is compared to the product of its two immediate neighbors.",
+      "dependencies": "The coefficients are integer counts. The fixed formal theorem proves the inequality at every index at least one.",
+      "hypotheses": "The index bounds place both neighbors inside the finite sequence starting at index zero.",
+      "nonvacuity": "The classes of the two smaller primes form an independent pair, so an interior index exists for each permitted triple.",
+      "quantifiers": "The inequality holds for each natural index at least one and strictly below the graph independence number.",
+      "scope_and_credit": "Rather’s equation one point one and the log-concavity conjunct on page twenty-four give the direction and range.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "183fbf858e7c90c7330851008246d83f4c4fc5e29772f17d938142fed07b58e7",
+  "repository": "lean4human/L4H-20261210-062814-1B5B-rather-problem-1-three-prime-zero-divisor-independence",
+  "reviewer_operation": "site-review-PaQJqR4bfQO3qG7-9p8Jdbx7MTmCyX8YMwxMihkxBYg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The final paragraph of page twenty-four asks for both properties of the same independence polynomial over all strictly ordered prime triples. Pages one through three supply the coefficient inequalities, graph convention, counts and degree. The seven clauses cover that entire question and its index bounds. Theorem Four point One gives the polynomial. The fixed later formal theorem proves both requested properties. Each broader question on page eighteen has its own original wording.",
+  "source_digest": "bb72eb522e81899f46e6ce262b4179eb43b3dff3208f48b445243cf3c0e654c4",
+  "target_id": "proposition"
+}
