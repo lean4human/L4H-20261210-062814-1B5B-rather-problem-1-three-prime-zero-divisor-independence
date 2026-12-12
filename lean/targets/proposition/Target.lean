@@ -19,7 +19,7 @@ def RatherProblemOneTarget.graph (R : Type*) [CommRing R] :
 noncomputable def RatherProblemOneTarget.coefficient {V : Type*} [Fintype V]
     (G : SimpleGraph V) (k : ℕ) : ℤ :=
   (((Finset.univ : Finset V).powerset.filter
-    (fun S => G.IsIndepSet (S : Set V) ∧ S.card = k)).card : ℤ)
+    (fun (S : Finset V) => G.IsIndepSet (S : Set V) ∧ S.card = k)).card : ℤ)
 
 /-- The independence polynomial is log-concave and weakly unimodal. -/
 def wishpool_target_prop : Prop :=
