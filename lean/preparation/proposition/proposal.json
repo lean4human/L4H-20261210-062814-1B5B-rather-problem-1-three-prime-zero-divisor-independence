@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $p<q<r$ be primes and set $R=\\mathbb{Z}/(pqr)\\mathbb{Z}$.",
+      "id": "prime-triple",
+      "lean_fragment": "∀ (p q r : ℕ) (hp : Nat.Prime p) (hq : Nat.Prime q) (hr : Nat.Prime r),\n    p < q → q < r →\n      letI : NeZero (p * q * r) :=\n        ⟨Nat.mul_ne_zero (Nat.mul_ne_zero hp.ne_zero hq.ne_zero) hr.ne_zero⟩\n      let G := RatherProblemOneTarget.graph (ZMod (p * q * r))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "whose vertices are the nonzero elements $u\\in R$ with $uv=0$ for some nonzero $v\\in R$.",
+      "id": "vertices",
+      "lean_fragment": "{x : R // x ≠ 0 ∧ ∃ y : R, y ≠ 0 ∧ x * y = 0}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two distinct vertices are adjacent exactly when their product in $R$ is zero.",
+      "id": "adjacency",
+      "lean_fragment": "Adj u v := u ≠ v ∧ u.1 * v.1 = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $k$, let $a_k$ count the independent sets of $k$ vertices in $G$.",
+      "id": "coefficients",
+      "lean_fragment": "noncomputable def RatherProblemOneTarget.coefficient {V : Type*} [Fintype V]\n    (G : SimpleGraph V) (k : ℕ) : ℤ :=\n  (((Finset.univ : Finset V).powerset.filter\n    (fun (S : Finset V) => G.IsIndepSet (S : Set V) ∧ S.card = k)).card : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $d$ is the independence number of $G$, the independence polynomial is $I(G,x)=\\sum_{k=0}^{d} a_k x^k$.",
+      "id": "degree",
+      "lean_fragment": "let a := RatherProblemOneTarget.coefficient G\n      let d := G.indepNum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that there is an integer $m$ with $0\\le m\\le d$ such that \n\n$$a_0\\le\\cdots\\le a_m\\ge\\cdots\\ge a_d,$$",
+      "id": "unimodality",
+      "lean_fragment": "(∃ m : ℕ, m ≤ d ∧ MonotoneOn a (Set.Iic m) ∧ AntitoneOn a (Set.Icc m d))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and that $a_k^2\\ge a_{k-1}a_{k+1}$ for every $1\\le k<d$.",
+      "id": "log-concavity",
+      "lean_fragment": "(∀ k : ℕ, 1 ≤ k → k < d → a (k - 1) * a (k + 1) ≤ (a k)^2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5b851564e875cc447e8f063eec06993525421dfd",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for weak unimodality and log-concavity of the coefficient sequence for every strictly increasing prime triple. It counts independent vertex subsets by size through the graph independence number.",
+      "credit": "Bilal Ahmad Rather posed Problem One and gave the counting formula in Theorem Four point One. The fixed Trureturing formalization subsequently proves both coefficient properties for the entire family.",
+      "motivation": "Counts of independent sets of each size form the coefficients of the independence polynomial. Rather asked about two properties of those coefficients for zero-divisor graphs over residue rings whose modulus is a product of three distinct primes.",
+      "statement": "Prove that $I(G,x)$ is unimodal and log-concave. Show that there is an integer $m$ with $0\\le m\\le d$ such that \n\n$$a_0\\le\\cdots\\le a_m\\ge\\cdots\\ge a_d,$$\n\nand that $a_k^2\\ge a_{k-1}a_{k+1}$ for every $1\\le k<d$.",
+      "title": "Rather's Problem 1 on independence polynomials of three-prime zero-divisor graphs"
+    },
+    "zh": {
+      "contribution": "形式化目标对每组严格递增的素数三元组按大小统计独立顶点集，要求从常数项到最高次项的系数序列弱单峰且对数凹。",
+      "credit": "Bilal Ahmad Rather 提出问题一，并在第四节的第一个定理中给出计数公式。固定版本的 Trureturing 形式化解答证明了所有这些素数三元组的两项系数性质。",
+      "motivation": "独立多项式的系数按大小统计独立集。Bilal Ahmad Rather 提出，当剩余类环的模数为三个不同素数之积时，应证明其零因子图的独立多项式具有两项系数性质。",
+      "statement": "证明 $I(G,x)$ 单峰且对数凹。即证明存在整数 $m$ 满足 $0\\le m\\le d$，使得\n\n$$a_0\\le\\cdots\\le a_m\\ge\\cdots\\ge a_d,$$\n\n并且对每个 $1\\le k<d$，都有 $a_k^2\\ge a_{k-1}a_{k+1}$。",
+      "title": "Rather 问题 1（模三个不同素数之积的零因子图独立多项式）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-062814-1B5B-rather-problem-1-three-prime-zero-divisor-independence",
+  "review_scope": {
+    "boundary_cases": "The smallest prime may be two. Weak monotonicity permits ties, includes the constant and leading terms, and log-concavity is imposed at centers with both neighbors.",
+    "correspondence": {
+      "conclusion": "The sequence through the independence number has a weak mode and satisfies each interior log-concavity inequality, in the affirmative direction requested.",
+      "correspondence": "The finset type annotation preserves the independence and size conditions on the powerset of the same graph. The coefficient inequality and both natural intervals give the two definitions on page one.",
+      "definitions": "Pages two and three define the nonzero zero-divisor graph, independent sets, independence number and coefficients. The frozen Lean target uses these graph and counting definitions directly.",
+      "hypotheses": "Three natural primes in strictly increasing order instantiate the residue ring at their product. The hypotheses impose no upper bound on the primes.",
+      "reviewer": "site-review-PaQJqR4bfQO3qG7-9p8Jdbx7MTmCyX8YMwxMihkxBYg",
+      "scope": "The target covers both conjuncts of Problem One. Page eighteen contains separate broader questions about residue-ring moduli and general zero-divisor graphs.",
+      "source_statement": "Problem One in the last paragraph of page twenty-four asks for both properties of the independence polynomial of the zero-divisor graph of the residue ring modulo the product of three strictly ordered primes."
+    },
+    "dependencies": "The frozen target uses Mathlib for residue rings, simple graphs, finite powersets and order intervals. The fixed upstream formal theorem matches the graph and counts and gives both properties.",
+    "domains": "The primes, coefficient indices and mode index are natural numbers. Residues belong to the finite quotient ring and the coefficients are integer casts of finite counts.",
+    "nonvacuity": "The triple two, three and five satisfies the premises. For every permitted triple the two smaller prime classes form an independent pair, and the empty set contributes the constant term.",
+    "preparer": "site-publication-5b851564e875cc447e8f063eec06993525421dfd",
+    "reviewer": "site-review-PaQJqR4bfQO3qG7-9p8Jdbx7MTmCyX8YMwxMihkxBYg",
+    "source_sha256": "bb72eb522e81899f46e6ce262b4179eb43b3dff3208f48b445243cf3c0e654c4",
+    "target_digest": "c14f741de325ad86a061b5a954fae7dad204e189b231f5602dbb0d67d758c1e3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Bilal Ahmad Rather"
+    ],
+    "locator": "§4, p. 24 (printed and PDF), Problem 1, the last paragraph on the page.",
+    "path": "README.md",
+    "prior_credit": "Bilal Ahmad Rather posed Problem 1 and gave the independence polynomial in Theorem 4.1. The cited TrureTuring theorem proves unimodality and log-concavity for every prime triple in Problem 1.",
+    "revision": "5b851564e875cc447e8f063eec06993525421dfd",
+    "sha256": "bb72eb522e81899f46e6ce262b4179eb43b3dff3208f48b445243cf3c0e654c4"
+  },
+  "source_digest": "bb72eb522e81899f46e6ce262b4179eb43b3dff3208f48b445243cf3c0e654c4",
+  "sources": {
+    "README.md": {
+      "sha256": "bb72eb522e81899f46e6ce262b4179eb43b3dff3208f48b445243cf3c0e654c4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Classical\n\n/-- The nonzero zero divisors of a commutative ring. -/\nabbrev RatherProblemOneTarget.Vertex (R : Type*) [CommRing R] :=\n  {x : R // x ≠ 0 ∧ ∃ y : R, y ≠ 0 ∧ x * y = 0}\n\n/-- Two distinct residues are adjacent exactly when their product is zero. -/\ndef RatherProblemOneTarget.graph (R : Type*) [CommRing R] :\n    SimpleGraph (RatherProblemOneTarget.Vertex R) where\n  Adj u v := u ≠ v ∧ u.1 * v.1 = 0\n  symm := ⟨by\n    rintro u v ⟨hne, hmul⟩\n    exact ⟨hne.symm, by simpa [mul_comm] using hmul⟩⟩\n  loopless := ⟨by intro u h; exact h.1 rfl⟩\n\n/-- The coefficient at index k counts independent subsets of size k. -/\nnoncomputable def RatherProblemOneTarget.coefficient {V : Type*} [Fintype V]\n    (G : SimpleGraph V) (k : ℕ) : ℤ :=\n  (((Finset.univ : Finset V).powerset.filter\n    (fun (S : Finset V) => G.IsIndepSet (S : Set V) ∧ S.card = k)).card : ℤ)\n\n/-- The independence polynomial is log-concave and weakly unimodal. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (p q r : ℕ) (hp : Nat.Prime p) (hq : Nat.Prime q) (hr : Nat.Prime r),\n    p < q → q < r →\n      letI : NeZero (p * q * r) :=\n        ⟨Nat.mul_ne_zero (Nat.mul_ne_zero hp.ne_zero hq.ne_zero) hr.ne_zero⟩\n      let G := RatherProblemOneTarget.graph (ZMod (p * q * r))\n      let a := RatherProblemOneTarget.coefficient G\n      let d := G.indepNum\n      (∀ k : ℕ, 1 ≤ k → k < d → a (k - 1) * a (k + 1) ≤ (a k)^2) ∧\n      (∃ m : ℕ, m ≤ d ∧ MonotoneOn a (Set.Iic m) ∧ AntitoneOn a (Set.Icc m d))\n",
+    "state": "preparing",
+    "target_digest": "c14f741de325ad86a061b5a954fae7dad204e189b231f5602dbb0d67d758c1e3"
+  },
+  "target_id": "proposition"
+}
