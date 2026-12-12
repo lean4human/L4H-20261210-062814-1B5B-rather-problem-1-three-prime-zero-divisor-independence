@@ -31,11 +31,11 @@
         "locator": "§4, p. 24 (printed and PDF), Problem 1, the last paragraph on the page.",
         "path": "README.md",
         "prior_credit": "Bilal Ahmad Rather posed Problem 1 and gave the independence polynomial in Theorem 4.1. The cited TrureTuring theorem proves unimodality and log-concavity for every prime triple in Problem 1.",
-        "revision": "7c3874e17151f909900138cdec92868d7d126158",
-        "sha256": "6ed299b7e3c2628e5a8d04b869af60d15cefbfd869367dabb19f5cf9ac2bf9bf"
+        "revision": "5b851564e875cc447e8f063eec06993525421dfd",
+        "sha256": "bb72eb522e81899f46e6ce262b4179eb43b3dff3208f48b445243cf3c0e654c4"
       },
       "state": "preparing",
-      "target_digest": "6e6c47853c7237343af942dab551701fd02873c93af468d2d297a7e2aafc4d30"
+      "target_digest": "c14f741de325ad86a061b5a954fae7dad204e189b231f5602dbb0d67d758c1e3"
     }
   }
 }
