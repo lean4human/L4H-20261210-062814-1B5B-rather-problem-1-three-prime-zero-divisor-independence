@@ -9,13 +9,33 @@ open D5.S3.StatisticalMechanics.HardCore.IndependentPartitionDeletion
 private theorem ratherProblemOne_coefficient_eq (n : ℕ) [NeZero n] (k : ℕ) :
     RatherProblemOneTarget.coefficient (Support.graph (ZMod n)) k =
       (independencePolynomial (Support.graph (ZMod n)) Finset.univ).coeff k := by
-  rw [Support.coefficient_card]
-  unfold RatherProblemOneTarget.coefficient
-  refine congrArg
-    (fun sets : Finset (Finset (Support.Vertex (ZMod n))) => (sets.card : ℤ)) ?_
-  ext S
-  simp only [configurations, Finset.mem_filter, Finset.mem_powerset,
-    Finset.subset_univ, true_and]
+  let V : Finset (Support.Vertex (ZMod n)) := Finset.univ
+  let G := Support.graph (ZMod n)
+  calc
+    RatherProblemOneTarget.coefficient G k =
+        (((configurations G V).filter fun S => S.card = k).card : ℤ) := by
+      unfold RatherProblemOneTarget.coefficient
+      refine congrArg
+        (fun sets : Finset (Finset (Support.Vertex (ZMod n))) => (sets.card : ℤ)) ?_
+      ext S
+      simp only [V, configurations, Finset.mem_filter, Finset.mem_powerset,
+        Finset.subset_univ, true_and]
+    _ = (independencePolynomial G V).coeff k := by
+      -- Expose the decision instances inferred in the upstream theorem.
+      let coefficientMatches (eqDec : DecidableEq (Support.Vertex (ZMod n)))
+          (adjDec : DecidableRel G.Adj) : Prop :=
+        (((@configurations _ eqDec G adjDec V).filter fun S => S.card = k).card : ℤ) =
+          (@independencePolynomial _ eqDec G adjDec V).coeff k
+      let targetEq : DecidableEq (Support.Vertex (ZMod n)) := inferInstance
+      let targetAdj : DecidableRel G.Adj := inferInstance
+      change coefficientMatches targetEq targetAdj
+      have h : ∃ eqDec adjDec, coefficientMatches eqDec adjDec :=
+        ⟨_, _, (Support.coefficient_card (R := ZMod n) V k).symm⟩
+      obtain ⟨eqDec, adjDec, hCount⟩ := h
+      have hEq : eqDec = targetEq := Subsingleton.elim _ _
+      have hAdj : adjDec = targetAdj := Subsingleton.elim _ _
+      rw [hEq, hAdj] at hCount
+      exact hCount
 
 theorem wishpool_solution : wishpool_target_prop := by
   intro p q r hp hq hr hpq hqr
